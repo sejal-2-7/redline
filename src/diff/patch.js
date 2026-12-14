@@ -103,7 +103,15 @@ export function sideContent(repo, mode, oid) {
  * @property {Hunk[]} hunks
  * @property {number} additions
  * @property {number} deletions
+ * @property {number} newLines   lines in the new version (0 for binary files)
  */
+
+/** @param {Buffer} buf */
+function lineCount(buf) {
+  let n = 0;
+  for (let i = buf.indexOf(0x0a); i >= 0; i = buf.indexOf(0x0a, i + 1)) n++;
+  return buf.length > 0 && buf[buf.length - 1] !== 0x0a ? n + 1 : n;
+}
 
 /**
  * Diffs one file pair (which must not change file type).
@@ -114,14 +122,14 @@ export function sideContent(repo, mode, oid) {
  */
 export function diffFilePair(repo, pair, options = {}) {
   const status = !pair.oldMode ? 'added' : !pair.newMode ? 'deleted' : pair.oldOid === pair.newOid ? 'mode' : 'modified';
-  if (pair.oldOid === pair.newOid) return { pair, status, binary: false, hunks: [], additions: 0, deletions: 0 };
+  if (pair.oldOid === pair.newOid) return { pair, status, binary: false, hunks: [], additions: 0, deletions: 0, newLines: 0 };
   const oldBuf = sideContent(repo, pair.oldMode, pair.oldOid);
   const newBuf = sideContent(repo, pair.newMode, pair.newOid);
   if (isBinary(oldBuf) || isBinary(newBuf)) {
-    return { pair, status, binary: true, hunks: [], additions: 0, deletions: 0 };
+    return { pair, status, binary: true, hunks: [], additions: 0, deletions: 0, newLines: 0 };
   }
   const hunks = diffHunks(oldBuf, newBuf, options);
-  return { pair, status, binary: false, hunks, ...countChanges(hunks) };
+  return { pair, status, binary: false, hunks, ...countChanges(hunks), newLines: lineCount(newBuf) };
 }
 
 /**
@@ -191,6 +199,7 @@ export function fileDiffToJson(fd) {
     binary: fd.binary,
     additions: fd.additions,
     deletions: fd.deletions,
+    newLines: fd.newLines,
     hunks: fd.hunks.map((h) => ({
       oldStart: h.oldStart,
       oldCount: h.oldCount,

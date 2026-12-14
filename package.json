@@ -9,7 +9,11 @@
   "engines": {
     "node": ">=22"
   },
+  "bin": {
+    "redline": "./src/cli.js"
+  },
   "scripts": {
+    "start": "node src/cli.js serve",
     "test": "node --test \"test/*.test.js\"",
     "typecheck": "tsc --noEmit -p .",
     "check": "npm run typecheck && npm test"
