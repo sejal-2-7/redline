@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Redline</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/"><span class="brand-mark" aria-hidden="true"></span>Redline</a>
+    <nav class="topnav">
+      <a href="#/" data-nav="changes">Changes</a>
+      <a href="#/repos" data-nav="repos">Repositories</a>
+    </nav>
+    <span class="topbar-spacer"></span>
+    <button type="button" class="link-button" id="help-button" title="Keyboard shortcuts (?)">Shortcuts</button>
+    <span class="whoami" id="whoami"></span>
+  </header>
+  <main id="app" tabindex="-1"><p class="muted pad">Loading…</p></main>
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+  <dialog id="help-dialog" class="help">
+    <h2>Keyboard shortcuts</h2>
+    <dl>
+      <dt><kbd>j</kbd> / <kbd>k</kbd></dt><dd>Next / previous file</dd>
+      <dt><kbd>n</kbd> / <kbd>p</kbd></dt><dd>Next / previous hunk</dd>
+      <dt><kbd>u</kbd></dt><dd>Switch between unified and split view</dd>
+      <dt><kbd>r</kbd></dt><dd>Jump to the review form</dd>
+      <dt><kbd>Esc</kbd></dt><dd>Close an open comment box</dd>
+      <dt><kbd>?</kbd></dt><dd>Show this help</dd>
+    </dl>
+    <form method="dialog"><button type="submit">Close</button></form>
+  </dialog>
+</body>
+</html>
