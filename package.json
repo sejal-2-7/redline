@@ -16,8 +16,10 @@
     "start": "node src/cli.js serve",
     "seed": "node scripts/seed.js",
     "test": "node --test \"test/*.test.js\"",
+    "test:diff-long": "REDLINE_DIFF_CASES=20000 node --test test/diff-vs-git.test.js",
     "typecheck": "tsc --noEmit -p .",
     "check": "npm run typecheck && npm test",
+    "bench": "node scripts/bench.js",
     "ui-smoke": "node scripts/ui-smoke.js"
   },
   "devDependencies": {

@@ -145,10 +145,10 @@ try {
 
   if (screenshotPath) {
     step = 'screenshot';
-    await page.goto(base + '/#/change/1?ps=1');
-    await page.locator('section.file[data-path="src/expiry.js"] .thread').first().waitFor();
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await page.screenshot({ path: screenshotPath });
+    const fresh = await browser.newPage({ viewport: { width: 1400, height: 1000 } });
+    await fresh.goto(base + '/#/change/1?ps=1');
+    await fresh.locator('section.file[data-path="src/expiry.js"] .thread').first().waitFor();
+    await fresh.screenshot({ path: screenshotPath });
   }
 } catch (err) {
   problems.push(`${step}: ${err instanceof Error ? err.message.split('\n')[0] : String(err)}`);
