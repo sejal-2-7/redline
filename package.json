@@ -14,9 +14,11 @@
   },
   "scripts": {
     "start": "node src/cli.js serve",
+    "seed": "node scripts/seed.js",
     "test": "node --test \"test/*.test.js\"",
     "typecheck": "tsc --noEmit -p .",
-    "check": "npm run typecheck && npm test"
+    "check": "npm run typecheck && npm test",
+    "ui-smoke": "node scripts/ui-smoke.js"
   },
   "devDependencies": {
     "@types/node": ">=22.0.0",
