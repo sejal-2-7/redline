@@ -212,13 +212,14 @@ export class ReviewStore {
     if (input.body !== undefined) {
       if (comment.author !== input.author) throw new ValidationError('only the author can edit a comment', 403);
       comment.body = requireString(input.body, 'body', { min: 1, max: LIMITS.body });
+      // updatedAt records text edits only, so the UI can show "edited".
+      comment.updatedAt = this.timestamp();
     }
     if (input.resolved !== undefined) {
       if (typeof input.resolved !== 'boolean') throw new ValidationError('resolved must be true or false');
       if (comment.parentId !== null) throw new ValidationError('only a thread (its first comment) can be resolved');
       comment.resolved = input.resolved;
     }
-    comment.updatedAt = this.timestamp();
     this.save(change);
     return comment;
   }

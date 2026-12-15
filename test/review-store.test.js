@@ -70,7 +70,13 @@ test('threads, replies, resolution and edits', () => {
     assert.throws(() => store.updateComment(change.id, root.id, { body: 'edit', author: 'Ana' }), /only the author/);
     store.updateComment(change.id, root.id, { body: 'Why remove this line?', author: 'Ben' });
     assert.equal(reviewSummary(store.get(change.id)).openThreads, 1);
+    const edited = store.get(change.id).comments[0];
+    assert.notEqual(edited?.updatedAt, edited?.createdAt, 'a text edit is recorded');
+    const reply2 = store.updateComment(change.id, reply.id, { body: 'It was unused, see #12.', author: 'Ana' });
+    assert.equal(reply2.body, 'It was unused, see #12.');
+    const before = store.get(change.id).comments[0]?.updatedAt;
     store.updateComment(change.id, root.id, { resolved: true, author: 'Ana' });
+    assert.equal(store.get(change.id).comments[0]?.updatedAt, before, 'resolving is not an edit');
     const t = threads(store.get(change.id));
     assert.equal(t.length, 1);
     assert.equal(t[0]?.replies.length, 1);
